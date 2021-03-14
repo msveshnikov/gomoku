@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+Google Play game services IDs.
+Save this file as res/values/games-ids.xml in your project.
+-->
+<resources>
+    <string name="app_id">561935625736</string>
+    <string name="achievement_win_20">CgkIiNzkr60QEAIQAQ</string>
+    <string name="achievement_10_seconds">CgkIiNzkr60QEAIQAw</string>
+    <string name="achievement_tie">CgkIiNzkr60QEAIQBA</string>
+    <string name="achievement_new">CgkIiNzkr60QEAIQBQ</string>
+    <string name="achievement_new2">CgkIiNzkr60QEAIQBg</string>
+    <string name="leaderboard_winners">CgkIiNzkr60QEAIQAg</string>
+    <string name="leaderboard_winners_android">CgkIiNzkr60QEAIQBw</string>
+</resources>

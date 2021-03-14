@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Крестики-нолики</string>
+    <string name="lost">Вы проиграли!</string>
+    <string name="win">Поздравляю! Вы победили!</string>
+    <string name="draw">Ничья.</string>
+    <string name="settings">Настройки</string>
+    <string name="sounds">Звуки</string>
+    <string name="music">Музыка</string>
+    <string name="continue_label">Продолжить</string>
+    <string name="new_game_label">Игра с Android</string>
+    <string name="about_label">О программе</string>
+    <string name="exit_label">Выход</string>
+    <string name="about_cont">Крестики-нолики (они же Gomoku) - поставьте 5 болтиков в ряд раньше соперника</string>
+    <string name="rate">Если вам понравилась эта игра, пожалуйста, оцените ее на Android Market!</string>
+    <string name="begin">Начать игру</string>
+    <string name="selsize">Выберите размер доски </string>
+    <string name="quick_match">Быстрый матч</string>
+    <string name="start_match">Пригласить друга</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="online">Онлайн игра</string>
+    <string name="yourturn">Ваш ход</string>
+    <string name="oppoturn">Ход соперника</string>
+    <string name="maxsoft">ИГРЫ ОТ MAXSOFT</string>
+    <string name="easy">Легко</string>
+    <string name="medium">Нормально</string>
+    <string name="hard">Трудно</string>
+
+</resources>

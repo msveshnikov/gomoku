@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+  <string name="str_gms_please_wait">Пожалуйста подождите</string>
+  <string name="str_gms_accept_popup_invite">Принять!</string>
+  <string name="quick_game">Простая игра</string>
+  <string name="invite_players">Играть с друзьями</string>
+  <string name="see_invitations">Посмотреть приглашения</string>
+  <string name="quick_game_explanation">Играйте со случайным соперником.</string>
+  <string name="invite_players_explanation">Пригласить друзей.</string>
+  <string name="see_invitations_explanation">Посмотреть приглашения.</string>
+  <string name="inv_popup_text">Входящее приглашение!</string>
+  <string name="accept_popup_invite">Принять!</string>
+  <string name="sign_out">Выйти из G+</string>
+  <string name="is_inviting_you">Приглашает вас в игру!</string>
+  <string name="str_gms_you_title">Я</string>       
+  <string name="str_gms_btn_leaderboard">Лидеры</string> 
+  <string name="str_gms_btn_achive">Достижения</string>	
+  <string name="str_gms_hi">Привет,</string>  
+  <string name="str_gms_leave_opponent_toast">Соперник покинул игру</string>  
+  
+  <string name="gamehelper_app_misconfigured">The application is incorrectly configured. Check that the package name and signing certificate match the client ID created in Developer Console. Also, if the application is not yet published, check that the account you are trying to sign in with is listed as a tester account. See logs for more information.</string>
+  <string name="gamehelper_license_failed">License check failed.</string>
+  <string name="gamehelper_sign_in_failed">Ошибка входа. Пожалуйста проверьте сетевое подключение и попробуйте еще раз.</string>
+  <string name="gamehelper_unknown_error">Неизвестная ошибка.</string>
+  
+  <string name="gms_exit_game_dialog_title">Выход из игры!</string>
+  <string name="gms_exit_game_dialog_msg">Партия еще не закончена! Вы действительно хотите выйти?</string> 
+  
+</resources>

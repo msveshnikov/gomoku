@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screen_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_bluegradient"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/dap"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/playerDispNameId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:shadowColor="#000000"
+            android:shadowDx="1"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:text="Hi Player Name"
+            android:textColor="@color/my_yellow"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:typeface="serif" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/mainLayout"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/mainButtons"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/button_quick_game"
+                style="@style/MyButtonText"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="60dp"
+                android:layout_marginRight="60dp"
+                android:layout_marginTop="10dp"
+                android:text="@string/quick_game"
+                android:textColor="#ffffffff"
+                android:textSize="23sp" />
+
+            <TextView
+                style="@style/MainScreenButtonBlurb"
+                android:text="@string/quick_game_explanation" />
+
+            <Button
+                android:id="@+id/button_invite_players"
+                style="@style/MyButtonText"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="60dp"
+                android:layout_marginRight="60dp"
+                android:text="@string/invite_players"
+                android:textColor="#ffffffff"
+                android:textSize="23sp" />
+
+            <TextView
+                style="@style/MainScreenButtonBlurb"
+                android:text="@string/invite_players_explanation" />
+
+            <Button
+                android:id="@+id/button_see_invitations"
+                style="@style/MyButtonText"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="60dp"
+                android:layout_marginRight="60dp"
+                android:text="@string/see_invitations"
+                android:textColor="#ffffffff"
+                android:textSize="23sp" />
+
+            <TextView
+                style="@style/MainScreenButtonBlurb"
+                android:text="@string/see_invitations_explanation" />
+
+            <Button
+                android:id="@+id/button_leaderboard"
+                style="@style/MyButtonText"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="60.0dip"
+                android:layout_marginRight="60.0dip"
+                android:text="@string/str_gms_btn_leaderboard"
+                android:textColor="#ffffffff"
+                android:textSize="23sp" />
+
+            <TextView
+                style="@style/MainScreenButtonBlurb"
+                android:text="@string/str_gms_btn_leaderboard" />
+
+            <Button
+                android:id="@+id/button_achive"
+                style="@style/MyButtonText"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="60.0dip"
+                android:layout_marginRight="60.0dip"
+                android:text="@string/str_gms_btn_achive"
+                android:textColor="#ffffffff"
+                android:textSize="23sp" />
+
+            <TextView
+                style="@style/MainScreenButtonBlurb"
+                android:text="@string/str_gms_btn_achive" />
+
+            <Button
+                android:id="@+id/button_sign_out"
+                style="@style/MyButtonText"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="60.0dip"
+                android:layout_marginRight="60.0dip"
+                android:text="@string/sign_out"
+                android:textColor="#ffffffff"
+                android:textSize="23sp" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

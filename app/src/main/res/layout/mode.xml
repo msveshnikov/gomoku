@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/relativeLayout1"
+    style="@android:style/Theme.Translucent.NoTitleBar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Start">
+
+
+
+    <TextView
+        android:id="@+id/sizetext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_centerHorizontal="true"
+        android:text="12"
+        android:textSize="20sp" />
+    <SeekBar
+        android:id="@+id/sizeBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="37dp"
+        android:padding="20dp"
+        android:max="8"
+        android:progress="0" />
+
+    <TextView
+        android:id="@+id/skilltext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/sizeBar"
+        android:padding="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_centerHorizontal="true"
+        android:text="@string/easy"
+        android:textSize="20sp" />
+
+    <SeekBar
+        android:id="@+id/skillBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/sizeBar"
+        android:layout_marginTop="37dp"
+        android:padding="20dp"
+        android:max="2"
+        android:progress="0" />
+
+
+    <TextView
+        android:id="@+id/abouttext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/skillBar"
+        android:padding="10dp"
+        android:gravity="center_horizontal"
+        android:text="@string/about_cont" />
+
+    <Button
+        android:id="@+id/startButton"
+        android:layout_width="180dp"
+        android:layout_height="65dp"
+        android:layout_below="@+id/abouttext"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="15dp"
+        android:background="@drawable/bgreen"
+        android:text="@string/begin"
+        android:textColor="#ffffff"
+        android:textSize="19sp" />
+
+
+</RelativeLayout>

@@ -1,0 +1,47 @@
+apply plugin: 'com.android.application'
+android {
+    signingConfigs {
+        myConfig {
+            storeFile file('C:/my-progs/Android/Balls/keys')
+            storePassword 'apple2'
+            keyAlias 'max'
+            keyPassword 'apple2'
+        }
+    }
+
+    compileSdkVersion 30
+    buildToolsVersion '29.0.3'
+    lintOptions {
+        checkReleaseBuilds false
+    }
+
+    defaultConfig {
+        applicationId 'com.maxsoft.gomoku2'
+        minSdkVersion 23
+        targetSdkVersion 30
+        versionCode 20
+        versionName "2.0"
+        multiDexEnabled true
+
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            debuggable false
+            signingConfig signingConfigs.myConfig
+        }
+        debug {
+            debuggable true
+            signingConfig signingConfigs.myConfig
+            minifyEnabled false
+        }
+    }
+    productFlavors {
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services:12.0.1'
+    implementation fileTree(include: '*.jar', dir: 'libs')
+    implementation 'com.android.support:multidex:1.0.3'
+}

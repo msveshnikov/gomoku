@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="str_gms_please_wait">Please wait</string>
+    <string name="str_gms_accept_popup_invite">Accept!</string>
+    <string name="quick_game">Quick game</string>
+    <string name="invite_players">Invite players</string>
+    <string name="see_invitations">See invitations</string>
+    <string name="quick_game_explanation">Game with random player</string>
+    <string name="invite_players_explanation">Invite your friends</string>
+    <string name="see_invitations_explanation">See your invitations</string>
+    <string name="inv_popup_text">Incoming invitation!</string>
+    <string name="accept_popup_invite">Accept!</string>
+    <string name="sign_out">Sign out</string>
+    <string name="is_inviting_you">is challenging you to a game!</string>
+    <string name="str_gms_you_title">Me</string>
+    <string name="str_gms_btn_leaderboard">Leaderboards</string>
+    <string name="str_gms_btn_achive">Achievements</string>
+    <string name="str_gms_hi">Hi,</string>
+    <string name="str_gms_leave_opponent_toast">Opponent left the game</string>
+
+    <string name="gamehelper_app_misconfigured">The application is incorrectly configured. Check that the package name and signing certificate match the client ID created in Developer Console. Also, if the application is not yet published, check that the account you are trying to sign in with is listed as a tester account. See logs for more information.</string>
+    <string name="gamehelper_license_failed">License check failed.</string>
+    <string name="gamehelper_sign_in_failed">Failed to sign in. Please check your network connection and try again.</string>
+    <string name="gamehelper_unknown_error">Unknown error.</string>
+
+    <string name="gms_exit_game_dialog_title">Exit the game!</string>
+    <string name="gms_exit_game_dialog_msg">Are you sure you want to end your game and return?</string>
+
+</resources>
