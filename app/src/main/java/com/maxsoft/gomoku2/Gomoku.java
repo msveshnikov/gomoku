@@ -15,7 +15,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.analytics.tracking.android.EasyTracker;
-import com.google.android.gms.ads.AdView;
 import com.google.android.gms.games.Games;
 import com.google.android.gms.games.GamesActivityResultCodes;
 import com.google.android.gms.games.GamesStatusCodes;
@@ -37,8 +36,7 @@ import java.util.Map.Entry;
 import java.util.Random;
 import java.util.TreeMap;
 
-public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedListener,
-        RoomStatusUpdateListener, RoomUpdateListener, View.OnClickListener, OnInvitationReceivedListener {
+public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedListener, RoomStatusUpdateListener, RoomUpdateListener, View.OnClickListener, OnInvitationReceivedListener {
 
     public static final String PREF_RATE = "rate";
     static public final Random random = new Random();
@@ -53,15 +51,8 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
     private final static int RC_SELECT_PLAYERS = 10000;
     private final static int RC_INVITATION_INBOX = 10001;
     private final static int RC_WAITING_ROOM = 10002;
-    private final static int[] CLICKABLES = {
-            R.id.button_accept_popup_invitation, R.id.button_invite_players,
-            R.id.button_quick_game, R.id.button_see_invitations, R.id.button_sign_in,
-            R.id.button_sign_out, R.id.button_leaderboard, R.id.button_achive
-    };
-    private final static int[] SCREENS = {
-            R.id.screen_game, R.id.screen_main, R.id.screen_sign_in,
-            R.id.screen_wait
-    };
+    private final static int[] CLICKABLES = {R.id.button_accept_popup_invitation, R.id.button_invite_players, R.id.button_quick_game, R.id.button_see_invitations, R.id.button_sign_in, R.id.button_sign_out, R.id.button_leaderboard, R.id.button_achive};
+    private final static int[] SCREENS = {R.id.screen_game, R.id.screen_main, R.id.screen_sign_in, R.id.screen_wait};
     private static final boolean weight_4_when_blocked = true;
     private static final boolean defence_first = true;
     private static final String PREF_SCORE = "score";
@@ -87,19 +78,11 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
     private boolean myTurn = true;
     private MyGridView mBallGrid;
     private Adapter mAdapter;
-    private AdView adView;
     private int winner = 0;
     private View win1, win2, lose1, lose2, draw;
-    private View oppoturn, yourturn;
+    private View oppoTurn, yourTurn;
     private long startTime;
     private boolean oppoReady;
-
-    public static int[][] clone(int[][] b) {
-        int[][] a = b.clone();
-        for (int i = 0; i < b.length; i++)
-            a[i] = b[i].clone();
-        return a;
-    }
 
     public static byte[][] clone(byte[][] b) {
         byte[][] a = b.clone();
@@ -115,8 +98,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
             return;
         }
 
-        if (board[x][y] < 0)
-            Sound.play(this, R.raw.noway);
+        if (board[x][y] < 0) Sound.play(this, R.raw.noway);
         else {
             if (!myTurn) return;
             if (mode == MODE_MULTI && !oppoReady) return;
@@ -124,13 +106,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
             myTurn = false;
             setTurn();
             if (mode == MODE_ANDROID) {
-                if (!checkWin())
-                    mHandler.postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            genMove();
-                        }
-                    }, 300);
+                if (!checkWin()) mHandler.postDelayed(() -> genMove(), 300);
             } else {
                 checkWin();
                 BroadcastMove((byte) x, (byte) y);
@@ -161,8 +137,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
                     // we have not found X pieces so keep counting O's
                     {
                         // only count it if we have not first found a blank cell
-                        if (c.free_count == 0)
-                            c.count[1]++;
+                        if (c.free_count == 0) c.count[1]++;
                     } else
                         // we found an O after an X, so stop
                         break;
@@ -171,16 +146,14 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
                     // we have not found O pieces so keep counting X's
                     {
                         // only count it if we have not first found a blank cell
-                        if (c.free_count == 0)
-                            c.count[0]++;
+                        if (c.free_count == 0) c.count[0]++;
                     } else
                         // we found an X after an O, so stop
                         break;
                 } else if (board[x + dx * n][y + dy * n] >= 0)
                     // count the blank cells
                     c.free_count++;
-            } else
-                break;
+            } else break;
             // hit border
         }
         return c;
@@ -199,15 +172,11 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         total[1] = before.count[1] + after.count[1];
         count = total[0] + total[1];
         // limit count to a max of 4.
-        if (count > 4)
-            count = 4;
-        if (count == 0)
-            return;
+        if (count > 4) count = 4;
+        if (count == 0) return;
         if ((total[0] >= 4) || (total[1] >= 4)) {
-            if (total[0] >= 4)
-                extra = -90;
-            if (total[1] >= 4)
-                extra = 90;
+            if (total[0] >= 4) extra = -90;
+            if (total[1] >= 4) extra = 90;
         } else {
             for (int index = 0; index <= 1; index++) {
                 if ((before.count[index] > 0) || (after.count[index] > 0)) {
@@ -243,8 +212,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
                     }
                 }
             }
-            if (!defence_first)
-                extra = -1 * extra;
+            if (!defence_first) extra = -1 * extra;
         }
         board[x][y] = (int) Math.round(board[x][y] + Math.pow((count + 1), 8) + extra);
     }
@@ -266,22 +234,15 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         o_count = 0;
         // count the X and O pieces before the current cell
         for (q = 0; q <= 4; q++) {
-            if ((x + x_delta * q < Gomoku.size) && (x + x_delta * q >= 0) && (y + y_delta * q < Gomoku.size)
-                    && (y + y_delta * q >= 0)) {
+            if ((x + x_delta * q < Gomoku.size) && (x + x_delta * q >= 0) && (y + y_delta * q < Gomoku.size) && (y + y_delta * q >= 0)) {
                 int c = board[x + x_delta * q][y + y_delta * q];
-                if ((c < -4) && (c > -9) && (x_count == 0))
-                    o_count++;
-                else if ((c < 0) && (c >= -4) && (o_count == 0))
-                    x_count++;
-                else
-                    break;
-            } else
-                break;
+                if ((c < -4) && (c > -9) && (x_count == 0)) o_count++;
+                else if ((c < 0) && (c >= -4) && (o_count == 0)) x_count++;
+                else break;
+            } else break;
         }
-        if (x_count >= 5)
-            winner = HUMAN;
-        if (o_count >= 5)
-            winner = COMP;
+        if (x_count >= 5) winner = HUMAN;
+        if (o_count >= 5) winner = COMP;
         if (winner != 0) {
             Point[] line = {new Point(), new Point()};
             line[0].y = x;
@@ -296,21 +257,16 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         for (int x = 0; x < Gomoku.size; x++)
             for (int y = 0; y < Gomoku.size; y++)
                 if (board[x][y] < 0) {
-                    if (winner != 0)
-                        break;
+                    if (winner != 0) break;
                     countLine(x, y, 1, 0);
-                    if (winner != 0)
-                        break;
+                    if (winner != 0) break;
                     countLine(x, y, 0, 1);
-                    if (winner != 0)
-                        break;
+                    if (winner != 0) break;
                     countLine(x, y, 1, 1);
-                    if (winner != 0)
-                        break;
+                    if (winner != 0) break;
                     countLine(x, y, 1, -1);
                 }
         if (winner != 0) {
-            //if (mode == MODE_MULTI) leaveRoom();
             finishGame();
         }
         return winner != 0;
@@ -332,14 +288,13 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
 
     private void findViews() {
         mBallGrid = (MyGridView) findViewById(R.id.ball_grid);
-        adView = (AdView) findViewById(R.id.adView);
         win1 = findViewById(R.id.win1);
         win2 = findViewById(R.id.win2);
         lose1 = findViewById(R.id.lose1);
         lose2 = findViewById(R.id.lose2);
         draw = findViewById(R.id.draw);
-        yourturn = findViewById(R.id.yourturn);
-        oppoturn = findViewById(R.id.oppoturn);
+        yourTurn = findViewById(R.id.yourturn);
+        oppoTurn = findViewById(R.id.oppoturn);
         for (int id : CLICKABLES) {
             findViewById(id).setOnClickListener(this);
         }
@@ -348,30 +303,24 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
     void finishGame() {
         switch (winner) {
             case HUMAN:
-                if (Math.random() > 0.5)
-                    win1.setVisibility(View.VISIBLE);
-                else
-                    win2.setVisibility(View.VISIBLE);
+                if (Math.random() > 0.5) win1.setVisibility(View.VISIBLE);
+                else win2.setVisibility(View.VISIBLE);
                 if (mode == MODE_MULTI) {
                     Games.Achievements.increment(getApiClient(), getString(R.string.achievement_win_20), 1);
                     score++;
-                    Games.Leaderboards.submitScore(getApiClient(),
-                            getString(R.string.leaderboard_winners), score);
+                    Games.Leaderboards.submitScore(getApiClient(), getString(R.string.leaderboard_winners), score);
                 } else {
                     score_android++;
                     if (isSignedIn()) {
-                        Games.Leaderboards.submitScore(getApiClient(),
-                                getString(R.string.leaderboard_winners_android), score_android);
+                        Games.Leaderboards.submitScore(getApiClient(), getString(R.string.leaderboard_winners_android), score_android);
                         if (System.currentTimeMillis() - startTime < 10000)
                             Games.Achievements.unlock(getApiClient(), getString(R.string.achievement_10_seconds));
                     }
                 }
                 break;
             case COMP:
-                if (Math.random() > 0.5)
-                    lose1.setVisibility(View.VISIBLE);
-                else
-                    lose2.setVisibility(View.VISIBLE);
+                if (Math.random() > 0.5) lose1.setVisibility(View.VISIBLE);
+                else lose2.setVisibility(View.VISIBLE);
                 break;
             case DRAW:
                 draw.setVisibility(View.VISIBLE);
@@ -387,14 +336,10 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
 
     void genMove() {
         Point value;
-        if (skill == 0)
-            value = genEasy();
-        else
-            value = genHard();
-        if (board[value.x][value.y] >= 0)
-            drawFigure(value.x, value.y, -5 - math.random(4));
-        else
-            winner = DRAW;
+        if (skill == 0) value = genEasy();
+        else value = genHard();
+        if (board[value.x][value.y] >= 0) drawFigure(value.x, value.y, -5 - math.random(4));
+        else winner = DRAW;
         checkWin();
         myTurn = true;
         setTurn();
@@ -411,20 +356,14 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
             cp.searchDepth = 4;
             return cp.makeMove(convertBoard());
         }
-//        if (skill == 2)
-//            cp.alphaBetaPruningEnabled = true;
-//        else
-//            cp.alphaBetaPruningEnabled = false;
     }
 
     private byte[][] convertBoard() {
         byte[][] c = new byte[size][size];
         for (int i = 0; i < size; i++)
             for (int j = 0; j < size; j++)
-                if (board[i][j] >= 0)
-                    c[i][j] = 0;
-                else if (board[i][j] > -5)
-                    c[i][j] = HUMAN;
+                if (board[i][j] >= 0) c[i][j] = 0;
+                else if (board[i][j] > -5) c[i][j] = HUMAN;
                 else c[i][j] = COMP;
         return c;
     }
@@ -443,9 +382,6 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
     protected void onStart() {
         super.onStart();
         EasyTracker.getInstance(this).activityStart(this);
-/*
-        if (Start.interstitial != null)
-            Start.interstitial.show();*/
     }
 
     @Override
@@ -475,13 +411,12 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         winner = 0;
         oppoReady = false;
         startTime = System.currentTimeMillis();
-        if (mode == MODE_ANDROID && skill == 0)
-            mHandler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    genMove();
-                }
-            }, 400);
+        if (mode == MODE_ANDROID && skill == 0) mHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                genMove();
+            }
+        }, 400);
     }
 
     @Override
@@ -493,10 +428,8 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         setContentView(R.layout.main);
         findViews();
         mBallGrid.setNumColumns(size);
-        if (Math.random() > 0.5)
-            picOffset = 8;
-        else
-            picOffset = 0;
+        if (Math.random() > 0.5) picOffset = 8;
+        else picOffset = 0;
         mAdapter = new Adapter(this);
         mBallGrid.setAdapter(mAdapter);
         mBallGrid.setOnItemClickListener(new OnItemClickListener() {
@@ -510,13 +443,6 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         if (mode == MODE_ANDROID) newGame();
         else switchToMainScreen();
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
-      /*  mHandler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                if (adView != null)
-                    adView.loadAd(new AdRequest.Builder().addTestDevice(AdRequest.DEVICE_ID_EMULATOR).build());
-            }
-        }, 30000); */
     }
 
     void updateBoard() {
@@ -548,8 +474,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
     void startQuickGame() {
         // quick-start a game with 1 randomly selected opponent
         final int MIN_OPPONENTS = 1, MAX_OPPONENTS = 1;
-        Bundle autoMatchCriteria = RoomConfig.createAutoMatchCriteria(MIN_OPPONENTS,
-                MAX_OPPONENTS, 0);
+        Bundle autoMatchCriteria = RoomConfig.createAutoMatchCriteria(MIN_OPPONENTS, MAX_OPPONENTS, 0);
         RoomConfig.Builder rtmConfigBuilder = RoomConfig.builder(this);
         rtmConfigBuilder.setMessageReceivedListener(this);
         rtmConfigBuilder.setRoomStatusUpdateListener(this);
@@ -566,8 +491,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         message[1] = y;
         for (Participant p : mParticipants) {
             if (!p.getParticipantId().equals(mMyId)) {
-                Games.RealTimeMultiplayer.sendReliableMessage(getApiClient(), null, message,
-                        mRoomId, p.getParticipantId());
+                Games.RealTimeMultiplayer.sendReliableMessage(getApiClient(), null, message, mRoomId, p.getParticipantId());
             }
         }
     }
@@ -577,22 +501,21 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         byte[] message = new byte[1];
         for (Participant p : mParticipants) {
             if (!p.getParticipantId().equals(mMyId)) {
-                Games.RealTimeMultiplayer.sendReliableMessage(getApiClient(), null, message,
-                        mRoomId, p.getParticipantId());
+                Games.RealTimeMultiplayer.sendReliableMessage(getApiClient(), null, message, mRoomId, p.getParticipantId());
             }
         }
     }
 
     private void setTurn() {
         if (winner != 0) {
-            yourturn.setVisibility(View.GONE);
-            oppoturn.setVisibility(View.GONE);
+            yourTurn.setVisibility(View.GONE);
+            oppoTurn.setVisibility(View.GONE);
         } else if (myTurn) {
-            yourturn.setVisibility(View.VISIBLE);
-            oppoturn.setVisibility(View.GONE);
+            yourTurn.setVisibility(View.VISIBLE);
+            oppoTurn.setVisibility(View.GONE);
         } else {
-            yourturn.setVisibility(View.GONE);
-            oppoturn.setVisibility(View.VISIBLE);
+            yourTurn.setVisibility(View.GONE);
+            oppoTurn.setVisibility(View.VISIBLE);
         }
     }
 
@@ -655,9 +578,6 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
-
-    // This array lists all the individual screens our game has.
-
     // Clears the flag that keeps the screen on.
     void stopKeepingScreenOn() {
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -676,8 +596,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
     }
 
     void displayPlayerNameScoreRank() {
-        ((TextView) findViewById(R.id.playerDispNameId)).setText(getString(R.string.str_gms_hi)
-                + " " + Games.Players.getCurrentPlayer(getApiClient()).getDisplayName() + "!");
+        ((TextView) findViewById(R.id.playerDispNameId)).setText(getString(R.string.str_gms_hi) + " " + Games.Players.getCurrentPlayer(getApiClient()).getDisplayName() + "!");
     }
 
     void switchToScreen(int screenId) {
@@ -723,8 +642,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         int minAutoMatchPlayers = data.getIntExtra(Multiplayer.EXTRA_MIN_AUTOMATCH_PLAYERS, 0);
         int maxAutoMatchPlayers = data.getIntExtra(Multiplayer.EXTRA_MAX_AUTOMATCH_PLAYERS, 0);
         if (minAutoMatchPlayers > 0 || maxAutoMatchPlayers > 0) {
-            autoMatchCriteria = RoomConfig.createAutoMatchCriteria(
-                    minAutoMatchPlayers, maxAutoMatchPlayers, 0);
+            autoMatchCriteria = RoomConfig.createAutoMatchCriteria(minAutoMatchPlayers, maxAutoMatchPlayers, 0);
 
         }
 
@@ -868,9 +786,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
     void acceptInviteToRoom(String invId) {
         // accept the invitation
         RoomConfig.Builder roomConfigBuilder = RoomConfig.builder(this);
-        roomConfigBuilder.setInvitationIdToAccept(invId)
-                .setMessageReceivedListener(this)
-                .setRoomStatusUpdateListener(this);
+        roomConfigBuilder.setInvitationIdToAccept(invId).setMessageReceivedListener(this).setRoomStatusUpdateListener(this);
         switchToScreen(R.id.screen_wait);
         keepScreenOn();
         Games.RealTimeMultiplayer.join(getApiClient(), roomConfigBuilder.build());
@@ -924,10 +840,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         // mIncomingInvitationId
         // and show the popup on the screen.
         mIncomingInvitationId = invitation.getInvitationId();
-        ((TextView) findViewById(R.id.incoming_invitation_text)).setText(
-                invitation.getInviter().getDisplayName() + " " +
-                        getString(R.string.is_inviting_you)
-        );
+        ((TextView) findViewById(R.id.incoming_invitation_text)).setText(invitation.getInviter().getDisplayName() + " " + getString(R.string.is_inviting_you));
         switchToScreen(mCurScreen); // This will show the invitation popup
     }
 
@@ -936,7 +849,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
         //
     }
 
-    class Counts {
+    static class Counts {
         final int[] count = new int[2];
         int free_count;
     }
