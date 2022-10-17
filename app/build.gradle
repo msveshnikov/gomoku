@@ -9,20 +9,14 @@ android {
         }
     }
 
-    compileSdkVersion 30
-    buildToolsVersion '29.0.3'
-    lintOptions {
-        checkReleaseBuilds false
-    }
+    compileSdkVersion 32
 
     defaultConfig {
         applicationId 'com.maxsoft.gomoku2'
         minSdkVersion 23
-        targetSdkVersion 30
+        targetSdkVersion 32
         versionCode 20
         versionName "2.0"
-        multiDexEnabled true
-
     }
     buildTypes {
         release {
@@ -38,10 +32,13 @@ android {
     }
     productFlavors {
     }
+    namespace 'com.maxsoft.gomoku2'
+    lint {
+        checkReleaseBuilds false
+    }
 }
 
 dependencies {
     implementation 'com.google.android.gms:play-services:12.0.1'
     implementation fileTree(include: '*.jar', dir: 'libs')
-    implementation 'com.android.support:multidex:1.0.3'
 }
