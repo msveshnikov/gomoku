@@ -9,12 +9,12 @@ android {
         }
     }
 
-    compileSdkVersion 32
+    compileSdkVersion 33
 
     defaultConfig {
         applicationId 'com.maxsoft.gomoku2'
         minSdkVersion 23
-        targetSdkVersion 32
+        targetSdkVersion 33
         versionCode 20
         versionName "2.0"
     }

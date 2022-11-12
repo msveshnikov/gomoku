@@ -106,7 +106,7 @@ public class Gomoku extends BaseGameActivity implements RealTimeMessageReceivedL
             myTurn = false;
             setTurn();
             if (mode == MODE_ANDROID) {
-                if (!checkWin()) mHandler.postDelayed(() -> genMove(), 300);
+                if (!checkWin()) mHandler.postDelayed(this::genMove, 300);
             } else {
                 checkWin();
                 BroadcastMove((byte) x, (byte) y);

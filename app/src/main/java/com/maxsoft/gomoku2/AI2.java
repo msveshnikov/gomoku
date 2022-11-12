@@ -14,7 +14,7 @@ import java.util.List;
 public class AI2 {
 
     /**
-     * Depth upto which algorithm will run
+     * Depth up to which algorithm will run
      */
     public int searchDepth;
 
@@ -89,7 +89,7 @@ class AlphaBeta {
         // if depth is equal to 0, then we return eval function of current node
         // *we assume we can't reach terminal nodes, so we dont check for them*
         if (depth == 0) {
-            return (int)(node.evaluate(Gomoku.COMP)*0.9 - node.evaluate(Gomoku.HUMAN));
+            return (int) (node.evaluate(Gomoku.COMP) * 0.9 - node.evaluate(Gomoku.HUMAN));
             //return AI1.eval(node.board);
         }
 

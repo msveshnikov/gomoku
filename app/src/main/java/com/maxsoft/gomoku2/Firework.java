@@ -58,8 +58,7 @@ class Splinter extends Hero {
         Age = Age + 1;
         if (Age < Duration) {
             Erase();
-            if (FireworkView.gravity)
-                vy = vy + 1;
+            if (FireworkView.gravity) vy = vy + 1;
             x = x + vx;
             y = y + vy;
             Draw();
@@ -74,9 +73,7 @@ class Explosive extends Hero {
     Explosive(int InitX, int InitY, int ray) {
         super(InitX, InitY);
         for (int i = 1; i <= ray; i++) {
-            FireworkView.list.add(new Splinter(InitX, InitY, (int) Math.round(8 * Math.cos(2 * 3.14
-                    * i / ray)), (int) Math.round(8 * Math.sin(2 * 3.14f * i / ray)), math
-                    .random(10) + 10));
+            FireworkView.list.add(new Splinter(InitX, InitY, (int) Math.round(8 * Math.cos(2 * 3.14 * i / ray)), (int) Math.round(8 * Math.sin(2 * 3.14f * i / ray)), math.random(10) + 10));
         }
     }
 
@@ -89,7 +86,7 @@ class Explosive extends Hero {
 class FireworkView extends View {
     private int Height;
     private int Width;
-    static public final LinkedList<Hero> list = new LinkedList<Hero>();
+    static public final LinkedList<Hero> list = new LinkedList<>();
     static public Paint paint;
     static public Canvas c;
     static public int power;
@@ -115,8 +112,7 @@ class FireworkView extends View {
         while (it.hasNext()) {
             Hero h = it.next();
             h.Act();
-            if (h.EndAct)
-                it.remove();
+            if (h.EndAct) it.remove();
         }
     }
 
@@ -135,8 +131,7 @@ public class Firework extends Activity {
         FireworkView.power = 1;
         FireworkView.gravity = true;
         requestWindowFeature(Window.FEATURE_NO_TITLE);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
-                WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         setContentView(new FireworkView(this));
     }
 
@@ -159,9 +154,9 @@ public class Firework extends Activity {
     }
 
     void checkRate() {
-        Boolean rate = getPreferences(MODE_PRIVATE).getBoolean(Gomoku.PREF_RATE, false);
+        boolean rate = getPreferences(MODE_PRIVATE).getBoolean(Gomoku.PREF_RATE, false);
         if (!rate) {
-            getPreferences(MODE_PRIVATE).edit().putBoolean(Gomoku.PREF_RATE, true).commit();
+            getPreferences(MODE_PRIVATE).edit().putBoolean(Gomoku.PREF_RATE, true).apply();
             Intent intent = new Intent(Firework.this, Rate.class);
             startActivity(intent);
         }
