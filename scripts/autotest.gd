@@ -82,6 +82,10 @@ func _run() -> void:
 		await _store()
 		_finish()
 		return
+	if Game.flag("aiwin"):
+		await _ai_win()
+		_finish()
+		return
 	await wait(2.5)
 	await shot(prefix + "01_title")
 	# title demo game should be running
@@ -223,6 +227,24 @@ func _online() -> void:
 	check(ok, "online game ended by resignation")
 	await wait(2.5)
 	await shot("17_online_over_" + tag)
+	# rematch: the winner (white) asks first; their result panel must stay "victory" while waiting
+	var was_color: int = main.my_color
+	if main.my_color == 2:
+		main.on_play_again()
+		await wait(1.0)
+		var labels: Array[String] = []
+		for n in main.hud._overlay.find_children("*", "Label", true, false):
+			labels.append((n as Label).text)
+		say("rematch wait panel: " + " | ".join(labels))
+		check(labels.has(Game.t("victory")) and not labels.has(Game.t("draw")),
+			"waiting for a rematch keeps the victory title")
+		await shot("18_online_rematch_wait_" + tag)
+	else:
+		await wait(3.0)
+		main.on_play_again()
+	ok = await until(func(): return main.state == 1, 10.0)
+	check(ok and main.my_color == 3 - was_color, "rematch starts a new round with swapped colours")
+	await wait(2.0)
 
 
 # ------------------------------------------------------------------ portal card picture
@@ -404,3 +426,29 @@ func _trailer() -> void:
 	main.on_room_changed()
 	main.hud.visible = true
 	await wait(5.0)
+
+
+# ------------------------------------------------------------------ --aiwin: beat the Novice AI with hints
+func _ai_win() -> void:
+	Game.level = 0
+	Game.color_choice = "black"
+	var before: Dictionary = Game.stats.duplicate()
+	main.start_ai()
+	for i in 120:
+		if not await until(func(): return main.state != 1 or (main.is_human_turn() and not main.busy), 20.0):
+			break
+		if main.state != 1:
+			break
+		var r: Dictionary = Ai.hint(main.brain)
+		main.play_at(r["move"])
+		await wait(0.2)
+	await until(func(): return main.hud._overlay != null and is_instance_valid(main.hud._overlay), 6.0)
+	await wait(0.6)
+	await shot("aiwin_over")
+	var labels: Array[String] = []
+	for n in main.hud._overlay.find_children("*", "Label", true, false):
+		labels.append((n as Label).text)
+	say("overlay: " + " | ".join(labels))
+	check(labels.has(Game.t("victory")), "beating the AI shows the victory title")
+	check(int(Game.stats["wins"]) == int(before["wins"]) + 1, "the win is counted (wins %d -> %d, draws %d -> %d)"
+		% [before["wins"], Game.stats["wins"], before["draws"], Game.stats["draws"]])

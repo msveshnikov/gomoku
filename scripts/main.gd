@@ -616,11 +616,12 @@ func _game_over(winner: int, line: Array, reason := "") -> void:
 
 
 func on_play_again() -> void:
-	hud.hide_overlay()
 	match mode:
 		"ai":
+			hud.hide_overlay()
 			start_ai()
 		"local":
+			hud.hide_overlay()
 			start_local()
 		"online":
 			if opponent_id == 0:
@@ -628,10 +629,11 @@ func on_play_again() -> void:
 			_rematch_me = true
 			Net.send({"t": "rematch"})
 			if _rematch_them:
+				hud.hide_overlay()
 				_round += 1
 				_start_online_round()
 			else:
-				hud.show_over("draw", Game.t("rematch_wait"), {}, Game.t("rematch"))
+				# keep the result panel (victory / defeat) and only turn the button into "waiting"
 				hud.set_again_text(Game.t("rematch_wait"), false)
 
 

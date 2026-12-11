@@ -9,3 +9,8 @@
 - Web build has no threads: the AI search runs on the main thread and the page pauses while it thinks
   (≤ 1.6 s). A frame-sliced search would fix it if it bothers players.
 - HUD root with full-rect anchors overrode its size every frame → anchored top-left, sized manually.
+- Online "Rematch" replaced the result panel with one titled DRAW while waiting for the opponent, so every
+  online game looked like a draw (3.0.0). Now the panel stays and only the button says "Rematch requested…";
+  `--autotest --online` checks it, `--autotest --aiwin` checks a real win against the AI.
+- The Android build template was unzipped by hand without `android/build/.gdignore`: Godot then imported its
+  icons, and the stray `*.webp.import` files broke Gradle (`mergeReleaseResources`). Keep the `.gdignore` there.

@@ -69,7 +69,8 @@ python scripts/tools/play_store.py       # banners + 1920x1080 screenshots -> st
 Needs `android/build` (Godot Android build template) and the upload key in `~/.android/gomoku-upload.jks`
 (see `decisions.md`). Listing texts: `store/listing.md`; privacy policy: `store/privacy.html`, deployed to
 https://maxims.top/gomoku/privacy.html. Trailer: https://www.youtube.com/watch?v=hOwrAzVJc2s.
-Bump `version/code` and `version/name` in both Android presets for each Play release.
+Bump `version/code` and `version/name` in both Android presets for each Play release. `android/build/.gdignore`
+must exist, or Godot imports the template icons and Gradle fails.
 
 3D MSAA is 2x on desktop/web and off on Android (Mali + Godot 4.7 MSAA leak), see `scripts/world.gd`.
 
