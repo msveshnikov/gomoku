@@ -10,7 +10,7 @@ Five in a row on a real goban — a remake (2026) of the old Android game `com.m
   point, VCF (victory by continuous fours) search, PVS negamax with transposition table, iterative
   deepening and forced-move extensions, and a root guard against the opponent's forced wins.
   Levels: Novice, Amateur, Master, Grandmaster. In tests Grandmaster beat Master 4:0, Master beat Amateur 3:1.
-- **Online** through the Village relay (`wss://severance.lol/village-ws`, rooms `gomoku-*`): quick match,
+- **Online** through the Village relay (`wss://maxims.top/village-ws`, rooms `gomoku-*`): quick match,
   private 4-letter rooms, 60 s per move, emotes, rematch with colours swapped.
 - **Two players on one device**, undo, hint, threat warnings, 2D top view, coordinates, RU / EN.
 - Landscape and portrait, mouse and touch (double tap to place on touch screens).
