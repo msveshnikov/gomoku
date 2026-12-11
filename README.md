@@ -52,7 +52,7 @@ Flags: `--lang=en|ru`, `--room=tea_day|tea_evening|tea_night|workshop`, `--set=s
 ```
 godot --headless --path . --export-release "Windows Desktop" build/windows/Gomoku.exe
 godot --headless --path . --export-release "Web" build/web/index.html
-godot --headless --path . --export-release "Android" build/android/Gomoku.apk
+godot --headless --path . --export-debug "Android" build/android/Gomoku.apk     # debug-signed (no release key here)
 scp build/web/* build/android/Gomoku.apk ubuntu@severance.lol:/var/www/maxims/gomoku/
 ```
 
