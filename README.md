@@ -56,6 +56,21 @@ godot --headless --path . --export-debug "Android" build/android/Gomoku.apk     
 scp build/web/* build/android/Gomoku.apk ubuntu@severance.lol:/var/www/maxims/gomoku/
 ```
 
+### Google Play
+
+```
+godot --headless --path . --export-release "Android Play" build/play/Gomoku.aab   # Gradle build, upload key
+godot --path . -- --store --lang=en      # store screenshots -> renders/game/  (also --lang=ru)
+godot --path . --fixed-fps 30 --write-movie renders/trailer/raw_en.avi -- --trailer --lang=en   # ~37 s, quits itself
+ffmpeg -i renders/trailer/raw_en.avi -vf "fade=t=in:d=0.4,fade=t=out:st=36:d=1.2,format=yuv420p" -af "loudnorm=I=-14:TP=-1.5" -c:v libx264 -crf 19 -c:a aac -b:a 192k -movflags +faststart renders/trailer/gomoku_trailer_en.mp4
+python scripts/tools/play_store.py       # banners + 1920x1080 screenshots -> store/play/
+```
+
+Needs `android/build` (Godot Android build template) and the upload key in `~/.android/gomoku-upload.jks`
+(see `decisions.md`). Listing texts: `store/listing.md`; privacy policy: `store/privacy.html`, deployed to
+https://maxims.top/gomoku/privacy.html. Trailer: https://www.youtube.com/watch?v=hOwrAzVJc2s.
+Bump `version/code` and `version/name` in both Android presets for each Play release.
+
 3D MSAA is 2x on desktop/web and off on Android (Mali + Godot 4.7 MSAA leak), see `scripts/world.gd`.
 
 ## Layout

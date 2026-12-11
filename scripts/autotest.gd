@@ -74,6 +74,14 @@ func _run() -> void:
 		await _card()
 		_finish()
 		return
+	if Game.flag("trailer"):
+		await _trailer()
+		get_tree().quit()
+		return
+	if Game.flag("store"):
+		await _store()
+		_finish()
+		return
 	await wait(2.5)
 	await shot(prefix + "01_title")
 	# title demo game should be running
@@ -242,3 +250,157 @@ func _card() -> void:
 	await wait(1.15)
 	await shot("card")
 	check(main.state == 2, "card game ended with five")
+
+
+# ------------------------------------------------------------------ Google Play screenshots
+const STORE_MOVES := [Vector2i(7, 7), Vector2i(8, 7), Vector2i(6, 8), Vector2i(6, 7), Vector2i(8, 6), Vector2i(9, 7),
+	Vector2i(7, 9), Vector2i(8, 8), Vector2i(9, 8), Vector2i(7, 6), Vector2i(6, 6), Vector2i(10, 7),
+	Vector2i(11, 7), Vector2i(8, 9), Vector2i(5, 9), Vector2i(4, 10)]
+
+
+func _store_position(n: int) -> void:
+	main.start_local()
+	await until(func(): return main.state == 1 and main.is_human_turn() and not main.busy, 6.0)
+	for i in n:
+		await until(func(): return not main.busy and main.is_human_turn(), 5.0)
+		main.play_at(STORE_MOVES[i])
+	await until(func(): return not main.busy and main.is_human_turn(), 5.0)
+
+
+func _store_room(room: String, set_name: String) -> void:
+	Game.room = room
+	main.on_room_changed()
+	Game.piece_set = set_name
+	main.on_set_changed()
+	await wait(1.6)
+
+
+func _store() -> void:
+	var l: String = Game.lang
+	Game.warnings = true
+	# 1: title with the demo game on the board
+	await wait(14.0)
+	await shot("store_%s_1_title" % l)
+	# 2: choosing the AI
+	main.hud._show_page("ai")
+	await wait(0.8)
+	await shot("store_%s_2_levels" % l)
+	main.hud.show_title()
+	# 3: a game in progress: black has made a four, white is warned to block it
+	await _store_position(15)
+	await wait(1.2)
+	await shot("store_%s_3_threat" % l)
+	# 4: five in a row
+	main.play_at(Vector2i(4, 10))   # white blocks one end, black closes the other
+	await until(func(): return not main.busy and main.is_human_turn(), 5.0)
+	main.play_at(Vector2i(9, 5))
+	await wait(0.9)
+	await shot("store_%s_4_five" % l)
+	await wait(1.6)
+	await shot("store_%s_5_victory" % l)
+	main.hud.hide_overlay()
+	# 6-8: the other sets and rooms on a middle-game position
+	await _store_position(16)
+	await _store_room("workshop", "hardware")
+	main.cam.user_yaw = -0.25
+	await wait(0.8)
+	await shot("store_%s_6_hardware" % l)
+	await _store_room("tea_evening", "marbles")
+	main.cam.user_yaw = 0.3
+	await wait(0.8)
+	await shot("store_%s_7_marbles" % l)
+	await _store_room("tea_night", "gems")
+	main.cam.user_yaw = -0.15
+	await wait(0.8)
+	await shot("store_%s_8_gems" % l)
+	main.cam.user_yaw = 0.0
+	Game.piece_set = "stones"
+	Game.room = "tea_day"
+	main.to_title()
+	await wait(0.5)
+	main.hud._show_page("collection")
+	await wait(0.8)
+	await shot("store_%s_9_collection" % l)
+
+
+# ------------------------------------------------------------------ trailer (record with --write-movie)
+func _orbit_shot(from_yaw: float, to_yaw: float, pitch_deg: float, dist: float, secs: float, tgt_off := Vector3.ZERO) -> void:
+	var cam: CameraRig = main.cam
+	var bc: Vector3 = main.world.board_center
+	cam.orbit_enabled = false
+	cam.auto_orbit = 0.0
+	cam.board_mode = false
+	if cam._tween:
+		cam._tween.kill()
+	cam.target = bc + tgt_off
+	cam.pitch = deg_to_rad(pitch_deg)
+	cam.dist = dist
+	cam.yaw = from_yaw
+	cam.user_yaw = 0.0
+	cam.user_pitch = 0.0
+	cam.user_zoom = 1.0
+	var tw := cam.create_tween()
+	tw.tween_property(cam, "yaw", to_yaw, secs).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	cam._tween = tw
+
+
+func _play_moves(list: Array, gap: float) -> void:
+	for c in list:
+		await until(func(): return not main.busy and main.is_human_turn(), 5.0)
+		main.play_at(c)
+		await wait(gap)
+
+
+func _trailer() -> void:
+	Game.warnings = false
+	Game.room = "tea_day"
+	main.on_room_changed()
+	# 1. title screen (logo + menu), demo game running — 5 s
+	await wait(5.0)
+	# 2. a game, camera circling low around the board — 11 s
+	main.hud.visible = false
+	main.start_local()
+	await until(func(): return main.state == 1 and main.is_human_turn() and not main.busy, 6.0)
+	_orbit_shot(0.9, -0.5, 38.0, 21.0, 11.0)
+	await _play_moves(STORE_MOVES.slice(0, 15), 0.25)
+	# 3. the winning move, push in on the line — 4.5 s
+	_orbit_shot(-0.5, -0.8, 44.0, 17.0, 4.5, Vector3(0, 0, 0.5))
+	await _play_moves([Vector2i(4, 10)], 0.3)
+	main.play_at(Vector2i(9, 5))
+	await wait(4.0)
+	# 4. workshop, nuts & bolts — 6 s
+	Game.room = "workshop"
+	main.on_room_changed()
+	Game.piece_set = "hardware"
+	main.on_set_changed()
+	main.start_local()
+	await until(func(): return main.state == 1 and main.is_human_turn() and not main.busy, 6.0)
+	_orbit_shot(-0.7, 0.5, 34.0, 20.0, 6.0)
+	await _play_moves(STORE_MOVES.slice(0, 10), 0.18)
+	await wait(1.2)
+	# 5. sunset, glass marbles — 5.5 s
+	Game.room = "tea_evening"
+	main.on_room_changed()
+	Game.piece_set = "marbles"
+	main.on_set_changed()
+	_orbit_shot(0.6, -0.3, 30.0, 18.0, 5.5)
+	await _play_moves(STORE_MOVES.slice(10, 15), 0.3)
+	await wait(2.6)
+	# 6. night, gems and the winning line — 6.5 s
+	Game.room = "tea_night"
+	main.on_room_changed()
+	Game.piece_set = "gems"
+	main.on_set_changed()
+	_orbit_shot(-0.2, 0.7, 40.0, 19.0, 6.5)
+	await wait(1.0)
+	await _play_moves([Vector2i(4, 10)], 0.4)
+	main.play_at(Vector2i(9, 5))
+	await wait(5.0)
+	# 7. back to the title in the evening for the end card — 5 s
+	Game.piece_set = "stones"
+	main.on_set_changed()
+	main.to_title()
+	Game.room = "tea_evening"
+	main.on_room_changed()
+	main.hud.visible = true
+	await wait(5.0)

@@ -9,3 +9,4 @@ legacy/.gradle/
 legacy/local.properties
 legacy/Gomoku.iml
 blender/scripts/__pycache__/
+renders/trailer/

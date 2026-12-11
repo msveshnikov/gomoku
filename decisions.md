@@ -23,6 +23,17 @@ Choices made without asking, with the reason.
   15×15 board. Setting: auto / on / off.
 - **Sounds** downloaded from Kenney (CC0). Music: the user's Suno tracks in `assets/music/`
   (`menu_*`, `game_*`, picked up automatically).
-- **Android package** keeps the old id `com.maxsoft.gomoku2`, version 3.0.0 (code 30000), so it can replace
-  the old app in the store (needs the old upload key from `legacy/keys`).
-- **No Play (AAB) preset** yet: needs a Gradle build template; the APK preset is debug-signed for sideloading.
+- **Android package** is a new app `com.maxsoft.gomoku3d`, version 3.0.0 (code 30000) (2026-12-11). The old
+  `com.maxsoft.gomoku2` upload key was not available, so the remake is published as a separate Play app.
+- **Google Play**: preset "Android Play" (Gradle build, AAB, target SDK 36, armeabi-v7a + arm64), signed with
+  the upload key `~/.android/gomoku-upload.jks` (password in `~/.android/gomoku-upload.txt`, wired through the
+  git-ignored `.godot/export_credentials.cfg`). Play App Signing holds the app key. Console app id
+  4971992367885756794.
+- **Store answers**: no ads, no advertising ID (no AD_ID permission), free, target age 13+. IARC: 3+/Everyone
+  in most regions, USK 16 (online interaction with other players). Data safety: approximate location, name
+  (nickname), app interactions and device ID are collected by the relay for online play/analytics, encrypted
+  in transit, not shared, deletable via https://maxims.top/gomoku/privacy.html#delete.
+- **Store art** is generated: `--store` (autotest) shoots the screenshots, `--trailer` records the trailer
+  with Movie Maker, `scripts/tools/play_store.py` makes the banners and 1920x1080 screenshots in `store/play/`.
+  Store graphics are game renders, so Play's AI-content declaration is "don't mark".
+- **APK preset** stays debug-signed for sideloading from the website.

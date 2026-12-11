@@ -86,7 +86,7 @@ const STRINGS := {
 	"victory": ["VICTORY", "ПОБЕДА"],
 	"defeat": ["DEFEAT", "ПОРАЖЕНИЕ"],
 	"draw": ["DRAW", "НИЧЬЯ"],
-	"wins_side": ["%s WIN", "%s ПОБЕДИЛИ"],
+	"wins_side": ["%s WINS", "%s ПОБЕДИЛИ"],
 	"victory_sub": ["Five in a row!", "Пять в ряд!"],
 	"defeat_sub": ["Your opponent made five.", "Соперник собрал пятёрку."],
 	"draw_sub": ["The board is full.", "Доска заполнена."],
