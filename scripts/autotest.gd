@@ -70,6 +70,10 @@ func _run() -> void:
 		await _online()
 		_finish()
 		return
+	if Game.flag("card"):
+		await _card()
+		_finish()
+		return
 	await wait(2.5)
 	await shot(prefix + "01_title")
 	# title demo game should be running
@@ -211,3 +215,30 @@ func _online() -> void:
 	check(ok, "online game ended by resignation")
 	await wait(2.5)
 	await shot("17_online_over_" + tag)
+
+
+# ------------------------------------------------------------------ portal card picture
+func _card() -> void:
+	say("music tracks: menu %d, game %d" % [Sfx._tracks["menu"].size(), Sfx._tracks["game"].size()])
+	check(Sfx._tracks["menu"].size() > 0 and Sfx._tracks["game"].size() > 0, "music found")
+	Game.room = str(Game.flags.get("room", "tea_day"))
+	main.on_room_changed()
+	main.hud.visible = false
+	main.start_local()
+	await until(func(): return main.state == 1 and main.is_human_turn() and not main.busy, 6.0)
+	# a lively middle game; black finishes a diagonal five with the last move
+	var moves := [Vector2i(7, 7), Vector2i(8, 7), Vector2i(6, 8), Vector2i(6, 7), Vector2i(8, 6), Vector2i(9, 7),
+		Vector2i(7, 9), Vector2i(8, 8), Vector2i(9, 8), Vector2i(7, 6), Vector2i(6, 6), Vector2i(10, 7),
+		Vector2i(11, 7), Vector2i(8, 9), Vector2i(5, 9), Vector2i(4, 10)]
+	for c in moves:
+		await until(func(): return not main.busy and main.is_human_turn(), 5.0)
+		main.play_at(c)
+	await until(func(): return not main.busy and main.is_human_turn(), 5.0)
+	main.cam.orbit_enabled = false
+	var bc: Vector3 = main.world.board_center
+	main.cam.go(bc + Vector3(float(Game.flags.get("cx", -7)), float(Game.flags.get("cy", 13)), float(Game.flags.get("cz", 23))), bc + Vector3(float(Game.flags.get("tx", 2)), -2.5, float(Game.flags.get("tz", -1))), 0.01)
+	await wait(0.6)
+	main.play_at(Vector2i(9, 5))    # (5,9) (6,8) (7,7) (8,6) (9,5)
+	await wait(1.15)
+	await shot("card")
+	check(main.state == 2, "card game ended with five")
