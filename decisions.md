@@ -21,8 +21,8 @@ Choices made without asking, with the reason.
 - **Unlocks**: marbles after 3 wins, gems after beating Master — gives the AI ladder a reason.
 - **Touch**: on touch screens a move needs two taps (first shows a ring) — fat-finger protection on a
   15×15 board. Setting: auto / on / off.
-- **Sounds** downloaded from Kenney (CC0). Music: user's Suno tracks go to `assets/music/`; the game runs
-  silent until they are added.
+- **Sounds** downloaded from Kenney (CC0). Music: the user's Suno tracks in `assets/music/`
+  (`menu_*`, `game_*`, picked up automatically).
 - **Android package** keeps the old id `com.maxsoft.gomoku2`, version 3.0.0 (code 30000), so it can replace
   the old app in the store (needs the old upload key from `legacy/keys`).
 - **No Play (AAB) preset** yet: needs a Gradle build template; the APK preset is debug-signed for sideloading.
